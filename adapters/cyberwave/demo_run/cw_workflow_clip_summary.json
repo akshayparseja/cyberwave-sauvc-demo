@@ -1,0 +1,52 @@
+{
+  "env": "f7618036-cc87-452f-9ec4-26353d2afd85",
+  "workflow": "55512f98-f73b-4142-90e1-5b75ba5407f0",
+  "sim_seconds": 60,
+  "cost_estimate_credits": 0.01,
+  "output_mp4": "demo_run/cw_workflow_run.mp4",
+  "label": "Cyberwave cloud sim + SAUVC partial workflow - AUV stationary (no thrust); catcher joints actuate after VLM detection",
+  "run_uuid": "e1938b2f-9d30-420f-bf6d-5e6bfedee502",
+  "run_status": "success",
+  "joint_trace": [
+    {
+      "t": 0.0,
+      "finger_1": -0.0,
+      "rod_1": -0.002
+    },
+    {
+      "t": 3.93,
+      "finger_1": -0.003,
+      "rod_1": 4.944
+    },
+    {
+      "t": 5.64,
+      "finger_1": -0.0,
+      "rod_1": 0.006
+    },
+    {
+      "t": 7.43,
+      "finger_1": 0.494,
+      "rod_1": -0.002
+    },
+    {
+      "t": 9.1,
+      "finger_1": 0.376,
+      "rod_1": -0.002
+    },
+    {
+      "t": 10.73,
+      "finger_1": 0.435,
+      "rod_1": -0.002
+    }
+  ],
+  "sensor_frames_received": {
+    "usb_cam3_chase": 16,
+    "usb_cam2_down": 17
+  },
+  "ok": true,
+  "frames_written": 17,
+  "video_seconds": 8.5,
+  "bytes": 88995,
+  "simulation_stopped": true,
+  "wall_seconds": 26.9
+}

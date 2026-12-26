@@ -1,0 +1,44 @@
+{
+  "env": "f7618036-cc87-452f-9ec4-26353d2afd85",
+  "sim_seconds": 150,
+  "cost_estimate_credits": 0.025,
+  "label": "SAUVC pick-and-place in Cyberwave cloud sim (script-driven free-body AUV)",
+  "original_policy": "38ee81e3-62dd-4c9c-802e-567889c752f4",
+  "original_fixed_base": true,
+  "grasp_pose": [
+    -0.601,
+    -0.0,
+    0.537,
+    -0.001,
+    -0.017,
+    0.026
+  ],
+  "lift_pose": [
+    -0.607,
+    0.0,
+    1.168,
+    0.002,
+    -0.001,
+    0.419,
+    0.978,
+    -0.001,
+    0.208,
+    0.001
+  ],
+  "over_drum_pose": [
+    -0.761,
+    1.251,
+    1.186,
+    0.002,
+    -0.001,
+    0.419
+  ],
+  "ok": true,
+  "mp4": "demo_run/cw_mission.mp4",
+  "note": "Cyberwave has no scoring service; ball-in-drum verified from overview/chase frames, not a score claim.",
+  "frames_written": 80,
+  "video_seconds": 40.0,
+  "bytes": 666411,
+  "simulation_stopped": false,
+  "wall_seconds": 70.6
+}

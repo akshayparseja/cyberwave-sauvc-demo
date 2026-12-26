@@ -1,0 +1,77 @@
+{
+  "env": "f7618036-cc87-452f-9ec4-26353d2afd85",
+  "sim_seconds": 30,
+  "fps": 4.0,
+  "cost_estimate_credits": 0.005,
+  "output_mp4": "demo_run/cw_third_person.mp4",
+  "label": "Cyberwave cloud sim - third-person chase cam - AUV stationary at stored pose; catcher joint actuation (rods + fingers)",
+  "chase_sensor": "exists",
+  "joints_before": {
+    "finger_1_joint": -0.0,
+    "finger_2_joint": -0.0,
+    "finger_3_joint": -0.0,
+    "finger_4_joint": -0.0,
+    "finger_5_joint": -0.0,
+    "rod_1_joint": -0.0018,
+    "rod_2_joint": 0.0041,
+    "rod_3_joint": -0.0012,
+    "rod_4_joint": 0.0036,
+    "rod_5_joint": -0.0006,
+    "rod_6_joint": 0.0031
+  },
+  "joints_after": {
+    "finger_1_joint": 0.0093,
+    "finger_2_joint": 0.3197,
+    "finger_3_joint": 0.1415,
+    "finger_4_joint": 0.1359,
+    "finger_5_joint": 0.3196,
+    "rod_1_joint": 1.8057,
+    "rod_2_joint": -2.4546,
+    "rod_3_joint": 2.929,
+    "rod_4_joint": -2.6787,
+    "rod_5_joint": 1.0535,
+    "rod_6_joint": -0.9886
+  },
+  "events": [
+    {
+      "t": 2.62,
+      "action": "rods_down",
+      "ok": true
+    },
+    {
+      "t": 4.53,
+      "action": "rods_up",
+      "ok": true
+    },
+    {
+      "t": 7.53,
+      "action": "rods_rest",
+      "ok": true
+    },
+    {
+      "t": 10.51,
+      "action": "rods_down",
+      "ok": true
+    },
+    {
+      "t": 13.51,
+      "action": "rods_up",
+      "ok": true
+    },
+    {
+      "t": 16.5,
+      "action": "rods_rest",
+      "ok": true
+    }
+  ],
+  "sensor_frames_received": {
+    "usb_cam3_chase": 25,
+    "usb_cam2_down": 25
+  },
+  "ok": true,
+  "frames_written": 71,
+  "video_seconds": 17.75,
+  "bytes": 73434,
+  "simulation_stopped": true,
+  "wall_seconds": 31.9
+}

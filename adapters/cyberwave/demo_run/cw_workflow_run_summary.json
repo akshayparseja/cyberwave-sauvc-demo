@@ -1,0 +1,158 @@
+{
+  "workflow_uuid": "55512f98-f73b-4142-90e1-5b75ba5407f0",
+  "workflow_slug": "akshays-workspace/workflows/sauvc-ball-retrieval-mission",
+  "workflow_name": "SAUVC Partial Simulation Workflow (detect + catcher actuation)",
+  "workflow_active": true,
+  "execution_target": "simulation",
+  "environment_uuid": "f7618036-cc87-452f-9ec4-26353d2afd85",
+  "run_uuid": "39d4b874-8c09-4be7-8a1e-067e82ab1415",
+  "status": "success",
+  "started_at": "2026-12-21 17:03:37.125000+00:00",
+  "finished_at": "2026-12-21 17:03:54.137000+00:00",
+  "error": "",
+  "steps": [
+    {
+      "node": "1. Manual trigger (Simulation run)",
+      "status": "success",
+      "ms": 0,
+      "output": null
+    },
+    {
+      "node": "2. Snapshot usb_cam3_chase (third-person)",
+      "status": "success",
+      "ms": 19,
+      "output": {
+        "timestamp": "2026-12-21T17:03:48.178901+00:00",
+        "image_bytes": "<jpeg bytes redacted>",
+        "stale_fallback": false
+      }
+    },
+    {
+      "node": "3. VLM check: white ball + blue drum visible?",
+      "status": "success",
+      "ms": 3500,
+      "output": {
+        "prompt": "This image is a frame from an underwater robot simulation. It shows a pool scene with a floating robot (gray cylinder with a hanging gripper), a small white golf ball, and a blue cylindrical drum. Answer with exactly one lowercase word, 'yes' or 'no': is a white golf ball visible on the pool floor AND a blue cylindrical drum visible in this frame? Reply only yes or no.",
+        "language": null,
+        "segments": [],
+        "deployment": "cloud",
+        "detections": [],
+        "model_name": "Gemini 3.8 Flash",
+        "model_uuid": "4e4f7013-00c3-46c7-922e-81e94ee89bb2",
+        "image_bytes": "<jpeg bytes redacted>",
+        "prompt_used": "This image is a frame from an underwater robot simulation. It shows a pool scene with a floating robot (gray cylinder with a hanging gripper), a small white golf ball, and a blue cylindrical drum. Answer with exactly one lowercase word, 'yes' or 'no': is a white golf ball visible on the pool floor AND a blue cylindrical drum visible in this frame? Reply only yes or no.",
+        "model_result": "yes",
+        "result_image": null,
+        "result_images": [],
+        "transcribed_text": null
+      }
+    },
+    {
+      "node": "4. Gate: VLM says yes",
+      "status": "success",
+      "ms": 0,
+      "output": {
+        "operator": "contains",
+        "left_value": "yes",
+        "right_value": "yes",
+        "condition_met": true
+      }
+    },
+    {
+      "node": "6. Catcher close pose (rods +0.9, finger -0.05)",
+      "status": "success",
+      "ms": 103,
+      "output": {
+        "sent": true,
+        "topic": "cyberwave/joint/3a789af8-2abb-4bd6-9d25-05f4bbe60653/update",
+        "efforts": null,
+        "pose_name": null,
+        "positions": {
+          "rod_1_joint": 0.9,
+          "rod_2_joint": 0.9,
+          "rod_3_joint": 0.9,
+          "rod_4_joint": 0.9,
+          "rod_5_joint": 0.9,
+          "rod_6_joint": 0.9,
+          "finger_1_joint": -0.05
+        },
+        "twin_uuid": "3a789af8-2abb-4bd6-9d25-05f4bbe60653",
+        "velocities": null,
+        "accelerations": null
+      }
+    },
+    {
+      "node": "7. Wait 2s",
+      "status": "success",
+      "ms": 2000,
+      "output": {
+        "elapsed": true,
+        "duration": 2.0,
+        "time_unit": "seconds",
+        "waited_seconds": 2.0
+      }
+    },
+    {
+      "node": "8. Catcher open/rest pose (rods 0.0, finger 0.70)",
+      "status": "success",
+      "ms": 29,
+      "output": {
+        "sent": true,
+        "topic": "cyberwave/joint/3a789af8-2abb-4bd6-9d25-05f4bbe60653/update",
+        "efforts": null,
+        "pose_name": null,
+        "positions": {
+          "rod_1_joint": 0.0,
+          "rod_2_joint": 0.0,
+          "rod_3_joint": 0.0,
+          "rod_4_joint": 0.0,
+          "rod_5_joint": 0.0,
+          "rod_6_joint": 0.0,
+          "finger_1_joint": 0.7
+        },
+        "twin_uuid": "3a789af8-2abb-4bd6-9d25-05f4bbe60653",
+        "velocities": null,
+        "accelerations": null
+      }
+    },
+    {
+      "node": "9. Report partial run complete (no navigation/score)",
+      "status": "success",
+      "ms": 53,
+      "output": {
+        "name": "SAUVC partial run: ball + blue drum detected, catcher actuated",
+        "force": false,
+        "created": true,
+        "category": "business",
+        "severity": "info",
+        "twin_uuid": "ca4e5e73-90f4-4d50-8815-55e689e48106",
+        "alert_type": "sauvc_partial_run_actuated",
+        "alert_uuid": "78a0992f-d137-4fe3-8afc-86080df59e2b",
+        "description": "yes"
+      }
+    },
+    {
+      "node": "5. Log detection result",
+      "status": "success",
+      "ms": 54,
+      "output": {
+        "name": "SAUVC detection result (VLM)",
+        "force": false,
+        "created": true,
+        "category": "business",
+        "severity": "info",
+        "twin_uuid": "ca4e5e73-90f4-4d50-8815-55e689e48106",
+        "alert_type": "sauvc_detection_result",
+        "alert_uuid": "a2e75d28-6cfb-469e-b0e4-3037016a3e05",
+        "description": "yes"
+      }
+    }
+  ],
+  "notes": [
+    "Workflow run in Cyberwave cloud (Simulation target); simulation auto-started for the environment.",
+    "Data source reads default camera sensor = usb_cam3_chase (third-person chase view).",
+    "VLM (Gemini 3.8 Flash) answered 'yes'; conditional gate passed.",
+    "Catcher close pose and open/rest pose commands were sent over MQTT; alerts created.",
+    "AUV is stationary at stored pose: no navigation, no grasp/lift, no score."
+  ]
+}

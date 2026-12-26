@@ -1,0 +1,95 @@
+{
+  "mode": "in-sim verification (no kinematic teleports: not honoured by Cyberwave)",
+  "ok": true,
+  "steps": {
+    "down_camera": {
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "pose": {
+        "x": -0.7,
+        "y": 0.0,
+        "z": 0.88,
+        "yaw": 0.0
+      },
+      "ball": {
+        "found": true,
+        "u": 0.4992,
+        "v": 0.499,
+        "confidence": 1.0,
+        "estimated_xy": [
+          -0.6,
+          0.0
+        ]
+      },
+      "blue_drum": {
+        "found": false,
+        "u": 0.5,
+        "v": 0.5,
+        "coverage": 0.0
+      }
+    },
+    "forward_camera": {
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "mean_rgb": [
+        68.3,
+        67.2,
+        67.1
+      ]
+    },
+    "catcher_joints_before": {
+      "finger_1_joint": 0.0,
+      "finger_2_joint": 0.0,
+      "finger_3_joint": 0.0,
+      "finger_4_joint": 0.0,
+      "finger_5_joint": 0.0,
+      "rod_1_joint": 0.0,
+      "rod_2_joint": 0.0,
+      "rod_3_joint": 0.0,
+      "rod_4_joint": 0.0,
+      "rod_5_joint": 0.0,
+      "rod_6_joint": 0.0
+    },
+    "auv_joints_before": {
+      "thruster_d_port_joint": 0.0,
+      "thruster_d_stbd_joint": 0.0,
+      "thruster_f_port_joint": 0.0,
+      "thruster_f_stbd_joint": 0.0,
+      "thruster_f_top_joint": 0.0
+    },
+    "finger_set": "sent finger_1_joint=-0.05 rad",
+    "thruster_set": "sent thruster_f_top_joint=1.0 rad",
+    "catcher_joints_after": {
+      "finger_1_joint": -0.04944,
+      "finger_2_joint": -0.03072,
+      "finger_3_joint": -0.03072,
+      "finger_4_joint": -0.03072,
+      "finger_5_joint": -0.03072,
+      "rod_1_joint": -0.0018,
+      "rod_2_joint": 0.00411,
+      "rod_3_joint": -0.00123,
+      "rod_4_joint": 0.00357,
+      "rod_5_joint": -0.00063,
+      "rod_6_joint": 0.00306
+    },
+    "auv_joints_after": {
+      "thruster_d_port_joint": 0.0,
+      "thruster_d_stbd_joint": 0.0,
+      "thruster_f_port_joint": 0.0,
+      "thruster_f_stbd_joint": 0.0,
+      "thruster_f_top_joint": 1.0
+    },
+    "joint_command_roundtrip": {
+      "finger_1_joint_moved": true,
+      "thruster_f_top_joint_moved": true
+    }
+  },
+  "label": "Cyberwave cloud sim: cameras + joint command round-trip. The full autonomous SAUVC pick-and-place runs in a separate local MuJoCo setup (not included in this public repo).",
+  "cost_estimate_credits": 0.01
+}

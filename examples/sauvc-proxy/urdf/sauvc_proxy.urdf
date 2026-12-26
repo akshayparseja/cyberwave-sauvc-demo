@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+<!--
+  SAUVC / Trident proxy asset. Visual geometry is the author's own FreeCAD
+  model Trident_2.2.5_AUV.FCStd (Documents): cylindrical pressure hull
+  (700 x 300 x 300 mm), thruster frame, and five ducted thrusters
+  (motor + duct + prop merged per unit):
+    down:    D_Port (0,-245,-198), D_Stbd (0,+255,-198)   axis Z
+    forward: F_Port (-298,-265,-300), F_Stbd (-298,+275,-300) axis X
+             F_Top  (+282,+5,+340)                       axis X
+  Meshes are OBJ, exported from that FreeCAD file; STL/OBJ numbers are mm,
+  so every mesh is scaled 0.001 into metres. Mesh paths are relative to the
+  URDF directory (meshes/ beside the URDF) so the platform preview resolves
+  them.
+
+  Two camera frames are added (the FreeCAD model has none), matching the
+  real ROS setup in final.launch: usb_cam1 forward (bow, +X) and usb_cam2
+  downward (underside), both 640x480.
+  Mass/inertia are estimates (18 kg box); replace before trusting L1
+  dynamics. Collision is one 0.7 x 0.3 x 0.3 box around the pressure hull.
+-->
+<robot name="trident_225_auv">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/hull.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="hull_gray"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_l__250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_r__250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_x__250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_l_0.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_r_0.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_x_0.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_l_250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_r_250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_x_250.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/frame_toparm.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="metal_dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.3 0.3"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="18.0"/>
+      <inertia ixx="0.27" ixy="0" ixz="0" iyy="0.87" iyz="0" izz="0.87"/>
+    </inertial>
+  </link>
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.35 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_down_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+  <joint name="camera_down_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_down_link"/>
+    <origin xyz="0.0 0.0 -0.16" rpy="0 1.5708 0"/>
+  </joint>
+  <link name="thruster_d_port">
+    <visual>
+      <origin xyz="-0.0000 0.2450 0.1980" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/thruster_d_port.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="thruster_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+  <joint name="thruster_d_port_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="thruster_d_port"/>
+    <origin xyz="0.0000 -0.2450 -0.1980" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="2.0" friction="0.1"/>
+    <limit effort="50" velocity="40"/>
+  </joint>
+  <link name="thruster_d_stbd">
+    <visual>
+      <origin xyz="-0.0000 -0.2550 0.1980" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/thruster_d_stbd.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="thruster_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+  <joint name="thruster_d_stbd_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="thruster_d_stbd"/>
+    <origin xyz="0.0000 0.2550 -0.1980" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="2.0" friction="0.1"/>
+    <limit effort="50" velocity="40"/>
+  </joint>
+  <link name="thruster_f_top">
+    <visual>
+      <origin xyz="-0.2820 -0.0050 -0.3400" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/thruster_f_top.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="thruster_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+  <joint name="thruster_f_top_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="thruster_f_top"/>
+    <origin xyz="0.2820 0.0050 0.3400" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <dynamics damping="2.0" friction="0.1"/>
+    <limit effort="50" velocity="40"/>
+  </joint>
+  <link name="thruster_f_port">
+    <visual>
+      <origin xyz="0.2980 0.2650 0.3000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/thruster_f_port.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="thruster_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+  <joint name="thruster_f_port_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="thruster_f_port"/>
+    <origin xyz="-0.2980 -0.2650 -0.3000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <dynamics damping="2.0" friction="0.1"/>
+    <limit effort="50" velocity="40"/>
+  </joint>
+  <link name="thruster_f_stbd">
+    <visual>
+      <origin xyz="0.2980 -0.2750 0.3000" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/thruster_f_stbd.obj" scale="0.001 0.001 0.001"/></geometry>
+      <material name="thruster_dark"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+  </link>
+  <joint name="thruster_f_stbd_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="thruster_f_stbd"/>
+    <origin xyz="-0.2980 0.2750 -0.3000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <dynamics damping="2.0" friction="0.1"/>
+    <limit effort="50" velocity="40"/>
+  </joint>
+  <material name="hull_gray"><color rgba="0.68 0.70 0.73 1"/></material>
+  <material name="metal_dark"><color rgba="0.28 0.29 0.32 1"/></material>
+  <material name="thruster_dark"><color rgba="0.07 0.07 0.08 1"/></material>
+</robot>

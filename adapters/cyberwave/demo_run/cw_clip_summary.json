@@ -1,0 +1,19 @@
+{
+  "env": "f7618036-cc87-452f-9ec4-26353d2afd85",
+  "sim_seconds": 25,
+  "fps": 4.0,
+  "cost_estimate_credits": 0.0042,
+  "actuate": true,
+  "label": "Cyberwave cloud sim recording: cameras + catcher joint actuation. AUV is held at its stored pose; no hull propulsion in this sim.",
+  "sensor_frames_received": {
+    "usb_cam2_down": 31,
+    "usb_cam1_forward": 31
+  },
+  "ok": true,
+  "frames_written": 79,
+  "video_seconds": 19.75,
+  "output_mp4": "demo_run/cw_clip.mp4",
+  "bytes": 31406,
+  "simulation_stopped": true,
+  "wall_seconds": 26.5
+}
