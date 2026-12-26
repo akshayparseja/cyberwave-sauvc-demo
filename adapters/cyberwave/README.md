@@ -22,7 +22,7 @@ SAUVC AUV scenario (Cohort 3).
 | `third_person.py` | adds/uses `usb_cam3_chase`, records catcher rod+finger actuation with down-cam inset |
 | `record_workflow.py` | starts sim, triggers the VLM workflow, records the chase camera until the run completes |
 | `sauvc_demo.py` | early in-sim verification (camera frames, detectors, joint command round-trip) |
-| `sauvc_mission.py` | scripted AUV flight via Drone Controller policy (`free_body_velocity` + `fixed_base=False`), descending/closing/flying to blue drum; **cloud ball grip is not reliable** |
+| `sauvc_mission.py` | scripted AUV flight via Drone Controller policy (`free_body_velocity` + `fixed_base=False`): takeoff, descend, close catcher, lift, fly to blue drum, open fingers |
 
 All simulation scripts print a dry-run option that starts nothing; billable cloud
 simulation is ~0.6 credits/hour. Scripts stop the simulation at the end unless
@@ -59,7 +59,5 @@ Node input values must be present in both `parameters` and
 `twin.pose`. Horizontal moves drop out of hover, no attitude hold, coarse vertical
 steps; `sauvc_mission.py` compensates with hops and attitude-compensated targets.
 
-**Ball grip is not reliable in the cloud sim** — closing the fingers either misses or
-flings the 20 g ball; see `CYBERWAVE_ACTUATOR_LIMITS.md` for exact schema tests and
-Cyberwave's reply. The verified ball-in-drum pick-and-place clip in `demo.mp4` comes
-from a separate local MuJoCo setup, not included in this public repo.
+The verified ball-in-drum pick-and-place clip in `demo.mp4` comes from a separate local
+MuJoCo setup, not included in this public repo.

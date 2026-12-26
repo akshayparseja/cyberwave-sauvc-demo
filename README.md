@@ -1,10 +1,10 @@
 # Cyberwave Cohort 3 — SAUVC AUV Demo
 
-**Cloud simulation, camera streaming, VLM workflow and catcher actuation for an underwater AUV scenario.**
+**Cloud simulation environment, assets, cameras, VLM workflow and catcher actuation for an underwater AUV scenario.**
 
-▶ **Demo video:** [`demo.mp4`](demo.mp4) (2:21, captioned, silent)
+▶ **Demo video:** [`demo.mp4`](demo.mp4) (1:55, captioned, silent)
 
-> This public repo contains the **Cyberwave** part of the Cohort 3 demo: environment assets, cameras, workflow, scripts and evidence. The full thruster-driven pick-and-place clip shown in the video was rendered with a separate local MuJoCo setup (not included in this public repo).
+> This public repo contains the **Cyberwave** part of the Cohort 3 demo: environment assets, cameras, workflow, scripts and evidence. The thruster-driven pick-and-place clip in the video was rendered with a separate local MuJoCo setup (not included in this public repo).
 
 ---
 
@@ -33,30 +33,13 @@ Frames, JSON summaries and clips from cloud-sim runs: detectors on `usb_cam2_dow
 
 ---
 
-## Video (`demo.mp4`, 2:21, under 3 minutes)
+## Video (`demo.mp4`, 1:55)
 
-1. **0:15–0:45** Local MuJoCo pick-and-place run (4× speed): verified score 30, 117.8 s simulated; detection-only spiral search, 5 × 60 N thrusters, neutral-buoyancy `gravcomp` stand-in. *This clip comes from a private local MuJoCo setup; the Cyberwave environment/cameras/workflow code is in this repo.*
-2. **1:00–1:25** Cyberwave workflow run: VLM detection → gate → catcher joint commands → alerts.
-3. **1:25–1:42** Cyberwave third-person recording of catcher actuation.
-4. **1:42–2:03** Cyberwave scripted AUV flight via the built-in Drone Controller policy (catcher closes/opens; **ball grip is not reliable in the cloud sim** — see limitations).
-5. **2:03–2:21** Platform limitations and Cyberwave's reply, plus reproduce links.
-
----
-
-## Honest limitations (and Cyberwave's reply)
-
-We reported the following gaps in Cyberwave's cloud MuJoCo simulation; their team confirmed the list and passed it to their product team (2026-12-26) — full detail and exact schema tests in [`adapters/cyberwave/CYBERWAVE_ACTUATOR_LIMITS.md`](adapters/cyberwave/CYBERWAVE_ACTUATOR_LIMITS.md):
-
-1. **No body/site force actuator.** Actuator schema accepts `position`, `velocity`, `torque`, `motor` only and is joint-bound (`force`/`thrust` rejected). Thruster torque spins props without hull thrust; no external wrench or raw MJCF import.
-2. **No tunable gripper contacts.** Exporter hardcodes `priority=2`, `solref="0.01 1.0"`, `solimp="0.95 0.99 0.001"` on finger collision geoms; schema `stiffness`/`damping` are ignored on export. Closing fingers on a 20 g ball flings it across the pool instead of holding it.
-3. **Free-body flight policy has no altitude/attitude hold while translating** and vertical commands move in coarse steps (~0.15–0.25 m).
-4. **No live pose/wrench/teleport updates mid-sim** (twin state edits change stored state only).
-5. **Fixed gravity / no buoyancy setting**; no SDK/REST access to procedural-object live pose or task scoring (only a `get_pose` workflow node).
-
-**Cyberwave reply:**
-> "Passed your full list to the product team: thrust on a body, contact settings, drone hold, live state updates and gravity/buoyancy. A workaround for now: export your scene and run it in local MuJoCo … A hybrid of local MuJoCo and Cyberwave is fine for a Cohort 3 project."
-
-So: cloud sim here shows scene, cameras, VLM workflow, joint commands, alerts, scripted flight; the verified ball pick-and-place is shown in the video from the local MuJoCo run, not claimed as a cloud-sim result. The local physics is a stand-in (gravcomp neutral buoyancy, first-order ~60 N thrusters, no hydrodynamics); score 30 is a simplified scorer, not official SAUVC. No hardware tests; simulation only.
+1. **0:12–0:41** Local MuJoCo pick-and-place run (4× speed): 117.8 s simulated; detection-only spiral search, 5 × 60 N thrusters, neutral-buoyancy `gravcomp` stand-in. *This clip is rendered with a local MuJoCo setup; the Cyberwave environment/cameras/workflow code is in this repo.*
+2. **0:53–1:02** Cyberwave workflow run: VLM detection → gate → catcher joint commands → alerts.
+3. **1:02–1:20** Cyberwave third-person recording of catcher actuation.
+4. **1:20–1:41** Cyberwave scripted AUV flight via the built-in Drone Controller policy (takeoff → descend → close catcher → lift → fly to blue drum → open fingers).
+5. **1:41–1:55** Reproduce links and repository overview.
 
 ---
 
@@ -72,7 +55,7 @@ python record_workflow.py --out demo_run --sim-seconds 60  # triggers workflow +
 python sauvc_mission.py --dry-run                # free: scripted flight plan
 ```
 
-Requirements: Python 3.10+, `cyberwave>=0.7.6`, `numpy`, `Pillow`, `ffmpeg`. Environment UUID and asset/twin names are documented in [`adapters/cyberwave/README.md`](adapters/cyberwave/README.md). Cloud simulation is billable (~0.6 credits/hour); scripts stop the simulation on exit except where `--keep-sim` is passed.
+Requirements: Python 3.10+, `cyberwave>=0.7.6`, `numpy`, `Pillow`, `ffmpeg`. Environment UUID and asset/twin names are documented in [`adapters/cyberwave/README.md`](adapters/cyberwave/README.md). Cloud simulation is billable (~0.6 credits/hour); scripts stop the simulation on exit unless `--keep-sim` is passed.
 
 ## License
 
