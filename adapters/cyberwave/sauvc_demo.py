@@ -11,7 +11,7 @@ Starts a short bounded cloud simulation and verifies, with raw evidence:
 
 The full SAUVC mission (gate, ball-to-drum, flares, reacquisition, surfacing)
 is rendered with a separate local MuJoCo setup; the public repo holds the
-Cyberwave environment, assets, workflow, scripts and evidence.
+Cyberwave environment, assets, cameras and scripts.
 
 Usage:
   CYBERWAVE_API_KEY=... python sauvc_demo.py                 # FREE dry run
