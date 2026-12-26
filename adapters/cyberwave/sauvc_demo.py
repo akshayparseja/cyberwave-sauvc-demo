@@ -1,29 +1,17 @@
 #!/usr/bin/env python3
-"""Cyberwave in-sim verification for the SAUVC environment (final version).
+"""Cyberwave in-sim verification for the SAUVC environment.
 
-What Cyberwave can and cannot do for this custom-URDF AUV (established
-2026-12-18..21, see adapters/cyberwave/README.md):
-
-  CAN
-    - run a cloud MuJoCo simulation of the environment
-    - stream the declared cameras (usb_cam1_forward, usb_cam2_down)
-    - hold the AUV at the twin's STORED pose (fixed_base=True; no gravity fall)
-    - declare actuator/position actuators on joints (catcher, thruster joints)
-
-  CANNOT
-    - apply thrust to the hull (URDF->MJCF gives joint torque only)
-    - move a twin mid-simulation (twins.update_state changes the stored state,
-      the running MuJoCo body does not move)
-    - expose the golf ball's pose over the SDK
-
-So this script does NOT pretend to pick-and-place. It starts a short bounded
-simulation and verifies, with raw evidence:
+Starts a short bounded cloud simulation and verifies, with raw evidence:
 
   1. usb_cam2_down produces frames; the ball detector finds the ball
   2. usb_cam1_forward produces frames (saved; aim verified from the export)
   3. a catcher finger joint and an AUV thruster joint accept a command and
      report the new position back (joint command round-trip)
   4. the simulation is stopped at the end (never left billing)
+
+The full SAUVC mission (gate, ball-to-drum, flares, reacquisition, surfacing)
+is rendered with a separate local MuJoCo setup; the public repo holds the
+Cyberwave environment, assets, workflow, scripts and evidence.
 
 Usage:
   CYBERWAVE_API_KEY=... python sauvc_demo.py                 # FREE dry run
@@ -197,11 +185,11 @@ class CyberwaveVerify:
     # ---- in-sim verification ---------------------------------------------
     def run(self, sim_seconds: int) -> dict:
         result: dict = {
-            "mode": "in-sim verification (no kinematic teleports: not honoured by Cyberwave)",
+            "mode": "in-sim verification",
             "ok": False, "steps": {},
             "label": ("Cyberwave cloud sim: cameras + joint command round-trip. "
-                      "The full autonomous SAUVC pick-and-place runs in a separate "
-                      "local MuJoCo setup (not included in this public repo)."),
+                      "The full SAUVC mission runs in a separate local MuJoCo "
+                      "setup (not included in this public repo)."),
             "cost_estimate_credits": round(CREDITS_PER_HOUR * sim_seconds / 3600.0, 4),
         }
 

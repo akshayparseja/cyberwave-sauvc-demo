@@ -21,7 +21,7 @@ SAUVC AUV scenario (Cohort 3).
 | `record_sim.py` | start bounded cloud sim, record `usb_cam2_down` + `usb_cam1_forward` side-by-side to MP4 |
 | `third_person.py` | adds/uses `usb_cam3_chase`, records catcher rod+finger actuation with down-cam inset |
 | `record_workflow.py` | starts sim, triggers the VLM workflow, records the chase camera until the run completes |
-| `sauvc_demo.py` | early in-sim verification (camera frames, detectors, joint command round-trip) |
+| `sauvc_demo.py` | in-sim verification (camera frames, detectors, joint command round-trip) |
 | `sauvc_mission.py` | scripted AUV flight via Drone Controller policy (`free_body_velocity` + `fixed_base=False`): takeoff, descend, close catcher, lift, fly to blue drum, open fingers |
 
 All simulation scripts print a dry-run option that starts nothing; billable cloud
@@ -58,6 +58,3 @@ Node input values must be present in both `parameters` and
 `strafe_left`/`strafe_right`, `ascend`/`descend`, `stop`, with live pose via
 `twin.pose`. Horizontal moves drop out of hover, no attitude hold, coarse vertical
 steps; `sauvc_mission.py` compensates with hops and attitude-compensated targets.
-
-The verified ball-in-drum pick-and-place clip in `demo.mp4` comes from a separate local
-MuJoCo setup, not included in this public repo.

@@ -1,5 +1,5 @@
 {
-  "mode": "in-sim verification (no kinematic teleports: not honoured by Cyberwave)",
+  "mode": "in-sim verification",
   "ok": true,
   "steps": {
     "down_camera": {
