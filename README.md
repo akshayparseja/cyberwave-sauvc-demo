@@ -2,9 +2,9 @@
 
 **Cloud simulation assets, aimed cameras, VLM workflow, catcher actuation and scripted flight for an underwater AUV mission.**
 
-▶ **Demo video:** [`demo.mp4`](demo.mp4) (2:32, captioned, silent)
+▶ **Demo video:** [`demo.mp4`](demo.mp4) (2:27, captioned, silent)
 
-> This public repo holds the **Cyberwave** part of the Cohort 3 demo: environment assets, cameras, workflow, scripts, evidence clips and the demo video. The full-task SAUVC mission shown in the video — gate, ball-to-blue-drum, flares in announced order, ball reacquisition and surfacing (230/230 task points, 301.0 s simulated) — was rendered with a separate local MuJoCo physics backend, which is not included in this public repo.
+> This public repo holds the **Cyberwave** part of the Cohort 3 demo: environment assets, cameras, workflow, scripts, evidence clips and the demo video. The full-task SAUVC mission shown in the video — gate, ball-to-blue-drum, flares in announced order, ball reacquisition and surfacing (230/230 task points, 280.2 s simulated) — was rendered with a separate local MuJoCo physics backend, which is not included in this public repo.
 
 ---
 
@@ -33,18 +33,18 @@ Frames, JSON summaries and clips from cloud-sim runs: workflow run, third-person
 
 ---
 
-## Demo video (`demo.mp4`, 2:32)
+## Demo video (`demo.mp4`, 2:27)
 
 | Time | Content |
 |---|---|
 | 0:00–0:12 | Title + Cyberwave cloud-sim intro |
-| 0:12–0:47 | Full SAUVC mission in local MuJoCo physics: gate → ball search/grasp → carry to blue drum → lower/release (ball lands 0.016 m from drum centre) |
-| 0:47–1:30 | Flares knocked in announced order (red → yellow → blue) → return to drum, reacquire ball and hold → surface |
-| 1:30–1:40 | Scorecard: 230/230 task points, 301.0 s simulated (simplified public task-point sum) |
-| 1:40–1:48 | Cyberwave workflow run: VLM detection → conditional gate → catcher joint commands → alerts |
-| 1:48–2:06 | Cyberwave third-person recording of catcher actuation |
-| 2:06–2:24 | Cyberwave scripted AUV flight via Drone Controller policy |
-| 2:24–2:32 | Reproduce links + repository overview |
+| 0:12–0:47 | Full SAUVC mission in local MuJoCo physics: gate → ball search/grasp → carry to blue drum → lower/release (ball lands 0.019 m from drum centre) |
+| 0:47–1:24 | Flares knocked in announced order (red → yellow → blue) → return to drum, reacquire ball and hold → surface |
+| 1:24–1:34 | Scorecard: 230/230 task points, 280.2 s simulated (simplified public task-point sum) |
+| 1:34–1:42 | Cyberwave workflow run: VLM detection → conditional gate → catcher joint commands → alerts |
+| 1:42–2:00 | Cyberwave third-person recording of catcher actuation |
+| 2:00–2:18 | Cyberwave scripted AUV flight via Drone Controller policy |
+| 2:24–2:27 | Reproduce links + repository overview |
 
 ---
 
